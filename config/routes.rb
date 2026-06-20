@@ -1,14 +1,20 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  root "pages#home"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # JSON feed for the hero spot ticker.
+  resources :spot_prices, only: :index
+
+  # Health check (Rails default).
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # --- Back office (after the client meeting) -------------------------------
+  # Plan: authenticated, namespaced admin for inventory + transactions, with
+  # customers synced from Zoho CRM. Sketch only — not built yet.
+  #
+  # namespace :admin do
+  #   root "dashboard#show"
+  #   resources :inventory_items
+  #   resources :transactions       # buy / sell tickets, line items
+  #   resources :customers, only: %i[index show]  # mirror of Zoho contacts
+  # end
 end
